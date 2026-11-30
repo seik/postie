@@ -1,0 +1,3 @@
+# goose applies the embedded migrations as written; they are never rewritten.
+internal/database/migrations/
+node_modules/
