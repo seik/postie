@@ -96,7 +96,7 @@ VOLUME ["/config", "/watch", "/output"]
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8080/live || exit 1
+    CMD ["/bin/sh", "-c", "curl -f http://localhost:8080/live || exit 1"]
 
 # Declared last: BUILD_DATE changes on every build, and an ARG in scope turns
 # into a cache miss for every RUN after it.

@@ -1,0 +1,8 @@
+# hadolint: docker/Dockerfile and docker/Dockerfile.ci.
+ignored:
+  # Package version pinning: the base images are pinned by tag and the
+  # packages follow their release.
+  - DL3008
+  - DL3013
+  - DL3016
+  - DL3018
