@@ -1,8 +1,8 @@
+# syntax=docker/dockerfile:1.11
 # Multi-stage build for Postie Web - Multi-platform optimized
 # This is the self-contained development/local build Dockerfile
 # For CI builds, use Dockerfile.ci which expects pre-built frontend assets
 # Use buildkit syntax for advanced features
-# syntax=docker/dockerfile:1.11
 
 # Frontend build stage
 FROM oven/bun:1 AS frontend-builder
@@ -58,13 +58,11 @@ COPY --from=frontend-builder /app/frontend/build ./frontend/build
 RUN --mount=type=cache,target=/root/.cache/go-build,sharing=locked \
     --mount=type=cache,target=/tmp/go-build-cache,sharing=locked \
     CGO_ENABLED=1 GOOS=linux \
-    go build -a -tags netgo,osusergo -ldflags '-linkmode external -extldflags "-static"' -o postie-web cmd/web/main.go
+    go build -tags netgo,osusergo -ldflags '-linkmode external -extldflags "-static"' -o postie-web cmd/web/main.go
 
 # Final stage - use LinuxServer.io base image (has s6-overlay + PUID/PGID support)
 FROM ghcr.io/linuxserver/baseimage-ubuntu:jammy
 
-ARG BUILD_DATE
-ARG VERSION
 ARG PUID=1000
 ARG PGID=1000
 
@@ -76,11 +74,9 @@ ENV PGID=${PGID}
 WORKDIR /app
 
 # Copy web binary from builder
-COPY --from=backend-builder /app/postie-web /app/postie-web
+COPY --chmod=755 --from=backend-builder /app/postie-web /app/postie-web
 COPY --from=frontend-builder /app/frontend/build ./frontend/build
 
-# Make binary executable
-RUN chmod +x /app/postie-web
 
 # Copy s6-overlay service configuration
 COPY docker/root/ /
@@ -102,6 +98,10 @@ VOLUME ["/config", "/watch", "/output"]
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD curl -f http://localhost:8080/live || exit 1
 
+# Declared last: BUILD_DATE changes on every build, and an ARG in scope turns
+# into a cache miss for every RUN after it.
+ARG BUILD_DATE
+ARG VERSION
 LABEL org.opencontainers.image.source="https://github.com/kipsilabs/postie"
 LABEL build_version="version: Build-date:- ${VERSION} ${BUILD_DATE}"
 LABEL maintainer="javi11"
