@@ -104,7 +104,7 @@ func (a *Article) Encode(body []byte) (io.Reader, func(), error) {
 
 	var header strings.Builder
 	for k, v := range headers {
-		header.WriteString(fmt.Sprintf("%s: %s\r\n", k, v))
+		fmt.Fprintf(&header, "%s: %s\r\n", k, v)
 	}
 
 	// Get buffer from pool and reset it
