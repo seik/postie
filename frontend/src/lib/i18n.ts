@@ -1,4 +1,4 @@
-import { register, init, locale, locales, t, isLoading } from 'svelte-i18n';
+import { register, init, locale } from 'svelte-i18n';
 import { browser } from '$app/environment';
 import { get } from 'svelte/store';
 

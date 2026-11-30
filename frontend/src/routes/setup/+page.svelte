@@ -9,31 +9,32 @@ import type { backend } from "$lib/wailsjs/go/models";
 let appStatus = $state<backend.AppStatus | null>(null);
 let isLoading = $state(true);
 
+async function checkAppStatus() {
+	try {
+		const status = await apiClient.getAppStatus();
+		appStatus = status;
+
+		// Wizard is only for first-time setup — redirect away on all subsequent visits
+		if (!status.isFirstStart) {
+			if (status.needsConfiguration) {
+				goto("/settings");
+			} else {
+				goto("/");
+			}
+			return;
+		}
+
+		isLoading = false;
+		return;
+	} catch (error) {
+		console.error("Failed to load app status:", error);
+		// Assume setup is needed if we can't get status
+		isLoading = false;
+	}
+}
+
 // Check app status on mount
 $effect(() => {
-	async function checkAppStatus() {
-		try {
-			const status = await apiClient.getAppStatus();
-			appStatus = status;
-
-			// Wizard is only for first-time setup — redirect away on all subsequent visits
-			if (!status.isFirstStart) {
-				if (status.needsConfiguration) {
-					goto("/settings");
-				} else {
-					goto("/");
-				}
-				return;
-			}
-
-			isLoading = false;
-			return;
-		} catch (error) {
-			console.error("Failed to load app status:", error);
-			// Assume setup is needed if we can't get status
-			isLoading = false;
-		}
-	}
 	checkAppStatus();
 });
 
