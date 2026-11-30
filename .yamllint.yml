@@ -1,0 +1,17 @@
+# yamllint: workflows, actions, Compose files and the example config.
+extends: default
+
+ignore: |
+  node_modules/
+  frontend/build/
+  .svelte-kit/
+
+rules:
+  # Long run: steps and descriptions stay on one line.
+  line-length: disable
+  # No file opens with ---.
+  document-start: disable
+  # GitHub Actions' `on:` is a key, not a boolean.
+  truthy:
+    allowed-values: ["true", "false"]
+    check-keys: false
