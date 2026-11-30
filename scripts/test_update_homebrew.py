@@ -1,11 +1,11 @@
 import copy
-import unittest
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+import unittest
+from pathlib import Path
 
 import update_homebrew
 

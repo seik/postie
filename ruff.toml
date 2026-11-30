@@ -1,0 +1,8 @@
+# ruff: the Homebrew formula update script and its test (scripts/).
+target-version = "py311"
+line-length = 120
+# test_update_homebrew.py imports update_homebrew from the same directory.
+src = ["scripts"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]

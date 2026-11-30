@@ -2,9 +2,9 @@
 """Render a pinned Homebrew formula from `gh api .../releases/tags/vX.Y.Z`."""
 
 import json
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 
 
 def render_formula(release):
