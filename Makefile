@@ -45,8 +45,28 @@ coverage-ci: build-frontend
 coverage-total: coverage
 	@$(GO) tool cover -func=coverage.out | grep total | awk '{print $$3}' | sed 's/%//'
 
-.PHONY: lint
-lint: go-mod-tidy golangci-lint
+# The other linters (.oxlintrc.json, .sqlfluff, .hadolint.yaml, .yamllint.yml,
+# ruff.toml) at pinned versions; CI runs them in the lint job.
+OXLINT ?= bunx oxlint@1.95.0
+SQLFLUFF ?= uvx sqlfluff@4.5.0
+HADOLINT ?= docker run --rm -v "$(CURDIR):/repo:ro" -w /repo hadolint/hadolint:v2.15.1 hadolint
+YAMLLINT ?= uvx yamllint@1.38.0
+RUFF ?= uvx ruff@0.15.10
+
+.PHONY: lint lint-js lint-sql lint-docker lint-yaml lint-py lint-other
+lint-js:
+	$(OXLINT)
+lint-sql:
+	$(SQLFLUFF) lint .
+lint-docker:
+	$(HADOLINT) docker/Dockerfile docker/Dockerfile.ci
+lint-yaml:
+	$(YAMLLINT) --strict .
+lint-py:
+	$(RUFF) check .
+lint-other: lint-js lint-sql lint-docker lint-yaml lint-py
+
+lint: go-mod-tidy golangci-lint lint-other
 
 .PHONY: test test-race
 test-race: ARGS=-race
