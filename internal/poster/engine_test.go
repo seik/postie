@@ -97,8 +97,8 @@ func TestEngine_BufferBudgetIsBounded(t *testing.T) {
 	blocked := make(chan error, 1)
 	go func() { blocked <- e.ReserveBuffer(ctx, per) }()
 	select {
-	case <-blocked:
-		t.Fatal("third reservation did not block when budget exhausted")
+	case err := <-blocked:
+		t.Fatalf("third reservation did not block when budget exhausted (returned %v)", err)
 	case <-time.After(50 * time.Millisecond):
 	}
 

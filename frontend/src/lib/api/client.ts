@@ -634,6 +634,7 @@ export class UnifiedClient {
 		let cancelled = false;
 		getWebClient().then((client) => {
 			if (cancelled) return;
+			// oxlint-disable-next-line promise/no-callback-in-promise -- registers the callback, does not call it
 			unsubscribe = client.onReconnect(callback);
 		});
 		return () => {

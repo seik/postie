@@ -1,0 +1,4 @@
+# sqlfluff (SQLite, the only database Postie implements).
+[sqlfluff]
+dialect = sqlite
+max_line_length = 0

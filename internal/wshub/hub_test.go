@@ -77,7 +77,8 @@ func TestHubClosesClientThatStopsAnsweringPings(t *testing.T) {
 	}()
 
 	select {
-	case <-closed:
+	case err := <-closed:
+		t.Logf("server dropped the client: %v", err)
 	case <-time.After(2 * time.Second):
 		t.Fatal("server kept a client that never answered pings")
 	}

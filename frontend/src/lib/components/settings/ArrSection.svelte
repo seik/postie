@@ -80,7 +80,7 @@
 	];
 
 	function applyTypeDefaults() {
-		const found = ARR_TYPES.find((t) => t.value === draft.type);
+		const found = ARR_TYPES.find((arr) => arr.value === draft.type);
 		if (found && !draft.url) {
 			draft.url = `http://localhost:${found.port}`;
 		}

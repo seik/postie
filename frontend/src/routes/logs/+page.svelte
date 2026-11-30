@@ -25,6 +25,7 @@ const LINES_PER_PAGE = 200;
 let scrollDebounceTimer: ReturnType<typeof setTimeout> | undefined;
 
 $: {
+	// oxlint-disable-next-line unicorn/no-array-sort -- sorts a fresh copy
 	combinedLogs = [...backendLogs, ...fLogs].sort(
 		(a, b) => a.timestamp.getTime() - b.timestamp.getTime(),
 	);
