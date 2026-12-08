@@ -1299,3 +1299,7 @@ function getValue(unit: string): number {
 - Use semantic commit messages and update CLAUDE.md for significant patterns
 
 This guide ensures consistency across the NZB Upload Project while following community best practices for SvelteKit development.
+
+## Worktrees
+
+- Worktrees live inside the repository under `.worktrees/<name>`, never in a tool-specific directory (e.g. `.claude/worktrees`) or as a sibling folder; the main checkout stays on the main branch.

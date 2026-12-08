@@ -31,3 +31,4 @@ postie-cli
 example/
 # CocoIndex Code (ccc)
 /.cocoindex_code/
+.worktrees/
